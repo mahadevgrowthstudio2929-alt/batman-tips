@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#050608">
+
+<title>THE DARK KNIGHT | Cricket Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#050608;
+    font-family:'Rajdhani',sans-serif;
+    color:#fff;
+}
+
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.95)),
+    radial-gradient(ellipse at 50% 35%,#292a27 0%,#101113 45%,#020304 100%);
+    z-index:-5;
+}
+
+.city{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:40%;
+    opacity:.23;
+    z-index:-3;
+    background:
+    linear-gradient(transparent,#000),
+    repeating-linear-gradient(90deg,
+    #222 0px,#222 25px,
+    transparent 25px,transparent 42px);
+    clip-path:polygon(0 35%,5% 35%,5% 10%,12% 10%,12% 45%,19% 45%,19% 0%,26% 0%,26% 38%,33% 38%,33% 15%,40% 15%,40% 45%,48% 45%,48% 5%,56% 5%,56% 40%,64% 40%,64% 12%,72% 12%,72% 42%,80% 42%,80% 0%,88% 0%,88% 35%,95% 35%,95% 15%,100% 15%,100% 100%,0 100%);
+}
+
+.light{
+    position:fixed;
+    top:-20%;
+    left:50%;
+    width:250px;
+    height:500px;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg,rgba(255,215,70,.13),transparent);
+    filter:blur(35px);
+    z-index:-2;
+    animation:lightpulse 4s infinite alternate;
+}
+
+@keyframes lightpulse{
+    from{opacity:.3}
+    to{opacity:1}
+}
+
+/* BAT SIGNAL */
+
+.signal{
+    position:absolute;
+    top:7%;
+    left:50%;
+    transform:translateX(-50%);
+    width:130px;
+    height:130px;
+    border:1px solid rgba(255,210,55,.12);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 60px rgba(255,195,30,.08);
+    animation:signal 4s infinite;
+}
+
+.signal span{
+    font-size:65px;
+    color:#f8c933;
+    text-shadow:0 0 25px #ffca28;
+}
+
+@keyframes signal{
+    0%,100%{box-shadow:0 0 20px rgba(255,195,30,.05)}
+    50%{box-shadow:0 0 65px rgba(255,195,30,.25)}
+}
+
+/* MAIN CARD */
+
+.container{
+    width:100%;
+    max-width:430px;
+    height:100%;
+    max-height:850px;
+    padding:25px 24px 15px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    text-align:center;
+}
+
+/* LOGO */
+
+.logo-box{
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    padding:5px;
+    background:linear-gradient(145deg,#ffe17a,#a77b14,#fff0a5);
+    box-shadow:0 0 35px rgba(255,196,36,.28);
+    margin-bottom:18px;
+    position:relative;
+    animation:logofloat 4s ease-in-out infinite;
+}
+
+.logo-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:50%;
+    background:#090a0c;
+}
+
+@keyframes logofloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-7px)}
+}
+
+.tag{
+    color:#f6c83e;
+    font-family:'Orbitron',sans-serif;
+    font-size:9px;
+    letter-spacing:4px;
+    margin-bottom:10px;
+    text-transform:uppercase;
+}
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(26px,8vw,36px);
+    font-weight:900;
+    line-height:1.12;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    text-shadow:0 0 20px rgba(255,205,55,.12);
+}
+
+h1 span{
+    display:block;
+    color:#f4c632;
+}
+
+.line{
+    width:65px;
+    height:3px;
+    background:#f4c632;
+    margin:17px auto;
+    box-shadow:0 0 15px #f4c632;
+}
+
+.description{
+    max-width:310px;
+    font-size:17px;
+    line-height:1.35;
+    color:#c6c6c6;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.features{
+    width:100%;
+    display:flex;
+    gap:9px;
+    justify-content:center;
+    margin-bottom:25px;
+}
+
+.feature{
+    flex:1;
+    padding:11px 4px;
+    background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+    border:1px solid rgba(255,210,60,.19);
+    border-radius:9px;
+    font-size:13px;
+    font-weight:700;
+    color:#f4d77a;
+    letter-spacing:.5px;
+}
+
+.feature b{
+    display:block;
+    font-size:20px;
+    margin-bottom:3px;
+}
+
+/* BATMAN JOIN BUTTON */
+
+.join{
+    width:100%;
+    max-width:285px;
+    height:62px;
+    position:relative;
+    border:1px solid #ffe17b;
+    border-radius:5px;
+    background:linear-gradient(135deg,#ffe17b,#d6a51e,#f9d45e);
+    color:#080808;
+    font-family:'Orbitron',sans-serif;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:2px;
+    cursor:pointer;
+    clip-path:polygon(0 0,43% 0,50% 13%,57% 0,100% 0,100% 100%,57% 100%,50% 87%,43% 100%,0 100%);
+    box-shadow:0 0 30px rgba(255,200,40,.22);
+    transition:.3s;
+    animation:joinpulse 2s infinite;
+}
+
+.join:active{
+    transform:scale(.95);
+}
+
+@keyframes joinpulse{
+    0%,100%{filter:brightness(1)}
+    50%{filter:brightness(1.18)}
+}
+
+.join small{
+    display:block;
+    font-family:'Rajdhani',sans-serif;
+    font-size:10px;
+    letter-spacing:3px;
+    margin-top:3px;
+}
+
+.note{
+    font-size:12px;
+    color:#888;
+    margin-top:13px;
+    letter-spacing:1px;
+}
+
+/* FOOTER */
+
+.footer{
+    position:absolute;
+    bottom:18px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:12px;
+    color:#858585;
+    letter-spacing:1px;
+}
+
+.footer strong{
+    color:#e8bf40;
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+}
+
+.footer .tg{
+    display:block;
+    margin-top:5px;
+    color:#e4c35b;
+    font-weight:700;
+}
+
+/* INTRO ANIMATION */
+
+.intro{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:#030405;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:introHide 1.2s ease 1.8s forwards;
+}
+
+.intro-symbol{
+    font-size:110px;
+    color:#f4c632;
+    text-shadow:0 0 35px #dba91f;
+    animation:batReveal 1.6s ease forwards;
+}
+
+@keyframes batReveal{
+    0%{
+        opacity:0;
+        transform:scale(.1) rotate(-20deg);
+        filter:blur(20px);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.25) rotate(5deg);
+        filter:blur(0);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes introHide{
+    to{
+        opacity:0;
+        visibility:hidden;
+        transform:scale(1.3);
+    }
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media(max-height:700px){
+    .container{padding-top:10px;padding-bottom:35px}
+    .signal{top:3%;width:90px;height:90px}
+    .signal span{font-size:45px}
+    .logo-box{width:80px;height:80px;margin-bottom:10px}
+    .tag{margin-bottom:6px}
+    h1{font-size:27px}
+    .line{margin:10px auto}
+    .description{font-size:15px;margin-bottom:12px}
+    .features{margin-bottom:15px}
+    .feature{padding:8px 3px}
+    .join{height:55px}
+    .footer{bottom:8px}
+}
+
+@media(min-width:600px){
+    body{background:#101114}
+    .container{
+        border-left:1px solid #252525;
+        border-right:1px solid #252525;
+        background:rgba(0,0,0,.2);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="city"></div>
+<div class="light"></div>
+
+<!-- CINEMATIC INTRO -->
+
+<div class="intro">
+    <div class="intro-symbol">🦇</div>
+</div>
+
+<!-- BAT SIGNAL -->
+
+<div class="signal">
+    <span>🦇</span>
+</div>
+
+<main class="container">
+
+    <!-- CHANNEL LOGO -->
+
+    <div class="logo-box">
+        <img src="logo.png" alt="Channel Logo">
+    </div>
+
+    <div class="tag">WELCOME TO THE DARK SIDE</div>
+
+    <h1>
+        THE DARK
+        <span>KNIGHT</span>
+    </h1>
+
+    <div class="line"></div>
+
+    <p class="description">
+        Enter the world of Cricket Analysis & Trading Insights.
+        Explore match research, team updates and analytical reports.
+    </p>
+
+    <div class="features">
+
+        <div class="feature">
+            <b>🏏</b>
+            Match Analysis
+        </div>
+
+        <div class="feature">
+            <b>📊</b>
+            Market Insights
+        </div>
+
+        <div class="feature">
+            <b>⚡</b>
+            Team Reports
+        </div>
+
+    </div>
+
+    <!-- JOIN BUTTON -->
+
+    <button class="join" onclick="joinTelegram()">
+        🦇 JOIN THE COMMUNITY
+        <small>ENTER GOTHAM</small>
+    </button>
+
+    <div class="note">
+        KNOWLEDGE • RESEARCH • ANALYSIS
+    </div>
+
+    <footer class="footer">
+        POWERED BY
+        <br>
+        <strong>MAHADEV GROWTH STUDIO</strong>
+
+        <span class="tg">Ads by TG - @MGSAds</span>
+    </footer>
+
+</main>
+
+<script>
+
+function joinTelegram(){
+
+    const telegramURL =
+    "https://t.me/+ZCjLHLHq8FM4NWZl";
+
+    window.open(
+        telegramURL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
